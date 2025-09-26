@@ -1,5 +1,6 @@
-CREATE TABLE animais (
+CREATE TABLE receitas (
     id SERIAL PRIMARY KEY,
-    nome VARCHAR(100),
-    especie VARCHAR(50)
+    titulo VARCHAR(255) NOT NULL,
+    ingredientes text,
+    modoPreparo text
 );

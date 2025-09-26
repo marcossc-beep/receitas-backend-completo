@@ -1,29 +1,31 @@
 ### Teste servidor
 GET http://localhost:3000/
 
-### Listar todos os animais
-GET http://localhost:3000/animais
+### Listar todos os receitas
+GET http://localhost:3000/receitas
 
-### Buscar um animal por ID
-GET http://localhost:3000/animais/1
+### Buscar um receita por ID
+GET http://localhost:3000/receitas/1
 
-### Criar novo animal
-POST http://localhost:3000/animais
+### Criar novo receita
+POST http://localhost:3000/receitas
 Content-Type: application/json
 
 {
-    "nome": "Macaco",
-    "especie": "Babuíno"
+    "titulo": "LASANHA",
+    "ingredientes": "QUEIJO, MASSA",
+    "modoPreparo": "Joga na panela de pressão"
 }
 
-### Atualizar um animal existente
-PUT http://localhost:3000/animais/1
+### Atualizar um receita existente
+PUT http://localhost:3000/receitas/1
 Content-Type: application/json
 
 {
-    "nome": "Mimi",
-    "especie": "Gato"
+    "titulo": "LASANHA2",
+    "ingredientes": "QUEIJO, MASSA",
+    "modoPreparo": "Joga na panela de pressão"
 }
 
-### Deletar um animal
-DELETE http://localhost:3000/animais/1
+### Deletar um receita
+DELETE http://localhost:3000/receitas/1

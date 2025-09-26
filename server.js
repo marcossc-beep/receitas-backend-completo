@@ -10,7 +10,7 @@ const servidor = Fastify({
 const pool = new Pool({
   user: "local",
   host: "localhost",
-  database: "maispet",
+  database: "receitas",
   password: "12345",
   port: 5432,
 });
@@ -20,50 +20,50 @@ servidor.get("/", () => {
   return "Servidor rodando 🚀";
 });
 
-// ------------------- CRUD ANIMAIS -------------------
+// ------------------- CRUD receitas -------------------
 
-// CREATE - inserir animal
-servidor.post("/animais", async (req, reply) => {
-  const { nome, especie } = req.body;
+// CREATE - inserir receita
+servidor.post("/receitas", async (req, reply) => {
+  const { titulo, ingredientes, modoPreparo } = req.body;
   const result = await pool.query(
-    "INSERT INTO animais (nome, especie) VALUES ($1, $2) RETURNING *",
-    [nome, especie]
+    "INSERT INTO receitas (titulo, ingredientes, modoPreparo) VALUES ($1, $2, $3) RETURNING *",
+    [titulo, ingredientes, modoPreparo]
   );
   return result.rows[0];
 });
 
 // READ - listar todos
-servidor.get("/animais", async () => {
-  const result = await pool.query("SELECT * FROM animais ORDER BY id");
+servidor.get("/receitas", async () => {
+  const result = await pool.query("SELECT * FROM receitas ORDER BY id");
   return result.rows;
 });
 
 // READ - buscar por id
-servidor.get("/animais/:id", async (req) => {
+servidor.get("/receitas/:id", async (req) => {
   const { id } = req.params;
-  const result = await pool.query("SELECT * FROM animais WHERE id = $1", [id]);
-  return result.rows[0] || { mensagem: "Animal não encontrado" };
+  const result = await pool.query("SELECT * FROM receitas WHERE id = $1", [id]);
+  return result.rows[0] || { mensagem: "Receita não encontrada" };
 });
 
 // UPDATE - atualizar por id
-servidor.put("/animais/:id", async (req) => {
+servidor.put("/receitas/:id", async (req) => {
   const { id } = req.params;
-  const { nome, especie } = req.body;
+  const { titulo, ingredientes, modoPreparo } = req.body;
   const result = await pool.query(
-    "UPDATE animais SET nome = $1, especie = $2 WHERE id = $3 RETURNING *",
-    [nome, especie, id]
+    "UPDATE receitas SET titulo = $1, ingredientes = $2, modoPreparo = $3 WHERE id = $4 RETURNING *",
+    [titulo, ingredientes, modoPreparo, id]
   );
-  return result.rows[0] || { mensagem: "Animal não encontrado" };
+  return result.rows[0] || { mensagem: "Receita não encontrada" };
 });
 
 // DELETE - remover por id
-servidor.delete("/animais/:id", async (req) => {
+servidor.delete("/receitas/:id", async (req) => {
   const { id } = req.params;
   const result = await pool.query(
-    "DELETE FROM animais WHERE id = $1 RETURNING *",
+    "DELETE FROM receitas WHERE id = $1 RETURNING *",
     [id]
   );
-  return result.rows[0] || { mensagem: "Animal não encontrado" };
+  return result.rows[0] || { mensagem: "Receita não encontrada" };
 });
 
 // ---------------------------------------------------
